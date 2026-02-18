@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/decky-pip/settings.schema.json",
+  "title": "Decky PiP Settings",
+  "type": "object",
+  "required": ["version", "global", "perGame"],
+  "properties": {
+    "version": { "type": "number", "const": 1 },
+    "global": { "$ref": "#/$defs/runtimeSettings" },
+    "perGame": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "siteBehavior": {
+      "type": "object",
+      "required": ["fitToWindow", "websiteZoom", "userAgent", "customCss", "plexHTPC"],
+      "properties": {
+        "fitToWindow": { "type": "boolean" },
+        "websiteZoom": { "type": "number", "minimum": 0.55, "maximum": 1.4 },
+        "userAgent": { "type": "string" },
+        "customCss": { "type": "string" },
+        "plexHTPC": { "type": "boolean" }
+      }
+    },
+    "runtimeSettings": {
+      "type": "object",
+      "required": [
+        "mode",
+        "visible",
+        "interactive",
+        "opacity",
+        "roundedCorners",
+        "preset",
+        "customX",
+        "customY",
+        "size",
+        "expandSize",
+        "url",
+        "history",
+        "favorites",
+        "contentKind",
+        "localFilePath",
+        "volume",
+        "hotkeysEnabled",
+        "showLimitations",
+        "siteProfiles",
+        "siteProfileByHost"
+      ],
+      "properties": {
+        "mode": { "type": "string", "enum": ["closed", "pip", "expand"] },
+        "visible": { "type": "boolean" },
+        "interactive": { "type": "boolean" },
+        "opacity": { "type": "number", "minimum": 0.5, "maximum": 1 },
+        "roundedCorners": { "type": "boolean" },
+        "preset": {
+          "type": "string",
+          "enum": ["top-left", "top-right", "bottom-left", "bottom-right", "center", "custom"]
+        },
+        "customX": { "type": "number", "minimum": 0, "maximum": 1 },
+        "customY": { "type": "number", "minimum": 0, "maximum": 1 },
+        "size": { "type": "number", "minimum": 0.2, "maximum": 0.7 },
+        "expandSize": { "type": "number", "minimum": 0.55, "maximum": 0.95 },
+        "url": { "type": "string" },
+        "history": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "favorites": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "contentKind": { "type": "string", "enum": ["web", "local-file"] },
+        "localFilePath": { "type": "string" },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hotkeysEnabled": { "type": "boolean" },
+        "showLimitations": { "type": "boolean" },
+        "siteProfiles": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/siteBehavior" }
+        },
+        "siteProfileByHost": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

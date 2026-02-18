@@ -1,0 +1,11 @@
+{
+  "name": "Decky PiP",
+  "author": "Raanham + Codex",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["web", "video", "pip", "overlay", "gamescope"],
+    "description": "Picture-in-Picture web video overlay for Gaming Mode with per-game profiles and DRM-mode browser launch.",
+    "image": "https://raw.githubusercontent.com/rossimo/decky-pip/refs/heads/main/picture.jpg"
+  }
+}

@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.1.1 - 2026-02-18
+
+- Reworked source selection: removed source URL input and moved quick links to a top dropdown.
+- Replaced bottom provider CTAs with provider dropdown flow.
+- Added named site profile system with select/add/save/load behavior per host.
+- Added per-profile website zoom control for PiP (useful for YouTube sizing).
+- Improved CSS/volume application reliability with persistent reinjection and timer-based updates.
+- Expanded rounded-corner and opacity application to include video/canvas surfaces.
+- Added Plex HTPC best-effort profile option via user-agent behavior.
+
+## 0.1.0 - 2026-02-18
+
+- Initial semantic-versioned release of the upgraded Decky PiP plugin.
+- Added PiP/Expand overlay modes with presets and custom drag placement.
+- Added interactive vs click-through behavior, opacity, rounded corners, and hotkeys.
+- Added URL history/favorites and quick providers (YouTube, Plex, Twitch, Netflix).
+- Added site profile controls (fit-to-window, custom CSS, user-agent override).
+- Added YouTube fit/no-scroll handling.
+- Added backend persistence and per-game/global profile support.
+- Added DRM mode launcher for Widevine-capable browsers with fallback messaging.
+- Added optional local file playback via mpv.
+- Added acceptance checklist and backend smoke test artifacts.
