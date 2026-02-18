@@ -78,7 +78,3 @@ npm run build
   - The plugin tries to set media element volume in-page; some sites ignore this.
 - Local files do not open:
   - Install `mpv` or `io.mpv.Mpv` Flatpak.
-
-## Acceptance Tests
-
-See `/Users/raanham/Documents/GitHub/DeckyPiP/tests/acceptance-checklist.md`.
